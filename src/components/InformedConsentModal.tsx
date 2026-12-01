@@ -343,7 +343,7 @@ export const InformedConsentModal: React.FC<InformedConsentModalProps> = ({
           </div>
 
           {/* Physical Signatures Section - Visible both screen and print */}
-          <div className="pt-8 grid grid-cols-2 sm:grid-cols-3 gap-6 text-center text-xs text-slate-600">
+          <div className="pt-8 grid grid-cols-2 gap-8 text-center text-xs text-slate-600">
             <div>
               <div className="h-16 border-b border-slate-400 flex items-end justify-center pb-1">
                 {consent.signedAt && (
@@ -352,22 +352,18 @@ export const InformedConsentModal: React.FC<InformedConsentModalProps> = ({
                   </span>
                 )}
               </div>
-              <p className="font-bold text-slate-900 mt-1">{signerName || club.delegateName || 'Firma Delegado'}</p>
+              <p className="font-bold text-slate-900 mt-1">
+                {signerName || club.delegateName || club.coachName || 'Firma Entrenador / Delegado'}
+              </p>
               <p className="text-[10px] text-slate-500">
-                {signerId ? `C.C. ${signerId}` : 'Delegado Oficial del Club'}
+                Entrenador / Delegado{signerId ? ` · C.C. ${signerId}` : ' del Club'}
               </p>
             </div>
 
             <div>
               <div className="h-16 border-b border-slate-400 flex items-end justify-center pb-1"></div>
-              <p className="font-bold text-slate-900 mt-1">{club.coachName || 'Firma Entrenador'}</p>
-              <p className="text-[10px] text-slate-500">Entrenador Responsable</p>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              <div className="h-16 border-b border-slate-400 flex items-end justify-center pb-1"></div>
-              <p className="font-bold text-slate-900 mt-1">Comité Organizador CTG26</p>
-              <p className="text-[10px] text-slate-500">Recepción y Acreditación</p>
+              <p className="font-bold text-slate-900 mt-1">Organización del Evento</p>
+              <p className="text-[10px] text-slate-500">Comité Organizador CTG26 · Recepción y Acreditación</p>
             </div>
           </div>
 
